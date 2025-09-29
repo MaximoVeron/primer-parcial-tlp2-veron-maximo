@@ -12,6 +12,10 @@ export const ProfileModel = sequelize.define("Profile", {
 });
 
 // TODO: Relación uno a uno con User (1 User tiene 1 Profile)
+UserModel.hasOne(ProfileModel, {
+  foreignKey: "userId",
+  as: "profile",
+});
+ProfileModel.belongsTo(UserModel, { foreignKey: "userId", as: "user" });
 // * 1:1 Profile ↔ User
 // * 'profile' (User) y 'user' (Profile)
-// ! FALTA COMPLETAR ACA
