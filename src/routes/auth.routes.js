@@ -6,10 +6,6 @@ import {
   logout,
 } from "../controllers/auth.controller.js";
 import { applyValidates } from "../middlewares/validator.middleware.js";
-import {
-  loginValidation,
-  registerValidation,
-} from "../middlewares/validations/auth.validations.js";
 import { authMiddleware } from "../middlewares/auth.middleware.js";
 
 export const authRoutes = Router();
@@ -17,15 +13,10 @@ export const authRoutes = Router();
 // TODO: proteger las rutas con middlewares de autenticación y autorización faltantes (si fuera necesario)
 
 // * registrar un usuario (publico)
-authRoutes.post(
-  "/auth/register",
-  registerValidation,
-  applyValidates,
-  registerUser
-);
+authRoutes.post("/auth/register", applyValidates, registerUser);
 
 // * loguearse (publico)
-authRoutes.post("/auth/login", loginValidation, applyValidates, loginUser);
+authRoutes.post("/auth/login", applyValidates, loginUser);
 
 // * obtener perfil (usuario autenticado)
 authRoutes.get("/auth/profile", authMiddleware, applyValidates, getProfile);

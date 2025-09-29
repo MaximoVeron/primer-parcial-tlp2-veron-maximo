@@ -3,13 +3,11 @@ import { AssetModel } from "../models/mongoose/asset.model.js";
 
 export const createCategory = async (req, res) => {
   try {
-    // TODO: crear category (solo admin)
-
     const newCategory = new CategoryModel(req.vData);
     await newCategory.save();
     return res.status(201).json({
       ok: true,
-      msg: "Categoría creada correctamente",
+      msg: "Categoría creada",
       data: newCategory,
     });
   } catch (error) {
@@ -22,10 +20,12 @@ export const createCategory = async (req, res) => {
 
 export const getAllCategories = async (_req, res) => {
   try {
-    // TODO: listar categories con sus assets (populate inverso) (solo admin)
-
     const categories = await CategoryModel.find().populate("assets");
-    return res.status(200).json({ ok: true, data: categories });
+    return res.status(200).json({
+      ok: true,
+      msg: "Lista de categorías",
+      data: categories,
+    });
   } catch (error) {
     console.log(error);
     return res
@@ -43,7 +43,7 @@ export const deleteCategory = async (req, res) => {
     await CategoryModel.findByIdAndDelete(req.params.id);
     return res.status(200).json({
       ok: true,
-      msg: "Categoría eliminada correctamente",
+      msg: "Categoría eliminada",
     });
   } catch (error) {
     console.log(error);
