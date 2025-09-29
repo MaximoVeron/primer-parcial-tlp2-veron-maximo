@@ -1,7 +1,7 @@
 import { validationResult, matchedData } from "express-validator";
 
 // * middleware para validar los datos de entrada de express-validator
-export const validator = (req, res, next) => {
+export const applyValidates = (req, res, next) => {
   const result = validationResult(req);
 
   if (!result.isEmpty()) {

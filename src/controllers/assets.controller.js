@@ -1,5 +1,4 @@
-import { AssetModel } from "../models/mongoose/asset.model";
-import { CategoryModel } from "../models/mongoose/category.model";
+import { AssetModel } from "../models/mongoose/asset.model.js";
 
 export const createAsset = async (req, res) => {
   try {
@@ -54,14 +53,13 @@ export const getMyAssets = async (req, res) => {
 
 export const deleteAsset = async (req, res) => {
   try {
-    // TODO: eliminar un asset (solo si el usuario logueado es el responsible del asset)
-    await CategoryModel.deleteMany({ assets: req.params.id });
     await AssetModel.findByIdAndDelete(req.params.id);
-    return res.status(204).json({
+    return res.status(200).json({
       ok: true,
       msg: "Asset eliminado correctamente",
     });
   } catch (error) {
+    console.log(error);
     return res.status(500).json({
       ok: false,
       msg: "Error interno del servidor",
