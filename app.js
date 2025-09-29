@@ -14,7 +14,21 @@ app.use(cookieParser());
 
 app.use("/api", routes);
 
-app.listen(PORT, async () => {
-  await connectDB();
-  console.log(`Servidor corriendo en http://localhost:${PORT}`);
-});
+// app.listen(PORT, async () => {
+//   await connectDB();
+//   console.log(`Servidor corriendo en http://localhost:${PORT}`);
+// });
+
+const initServer = async () => {
+  try {
+    await connectDB();
+    app.listen(PORT, () => {
+      console.log(`Servidor corriendo en http://localhost:${PORT}`);
+    });
+  } catch (error) {
+    console.error(error);
+    process.exit(1);
+  }
+};
+
+initServer();
