@@ -1,5 +1,6 @@
 import { DataTypes } from "sequelize";
 import { AssetModel } from "./asset.model";
+import { CategoryModel } from "../mongoose/category.model";
 
 export const AssetCategoryModel = sequelize.define("AssetCategory", {
   id: { type: DataTypes.INTEGER, autoIncrement: true, primaryKey: true },
@@ -8,17 +9,17 @@ export const AssetCategoryModel = sequelize.define("AssetCategory", {
 // TODO: completar relaciones muchos a muchos entre Asset y Category mediante AssetCategory.
 // * N:M Asset ↔ Category through AssetCategory
 // * 'categories' (Asset) y 'assets' (Category)
-AssetModel.belongsToMany(AssetModel, {
+AssetModel.belongsToMany(CategoryModel, {
   through: AssetCategoryModel,
-  foreignKey: "assetId",
-  otherKey: "categoryId",
+  foreignKey: "asset_id",
+  otherKey: "category_id",
   as: "categories",
   onDelete: "CASCADE",
 });
-AssetModel.belongsToMany(AssetModel, {
+CategoryModel.belongsToMany(AssetModel, {
   through: AssetCategoryModel,
-  foreignKey: "categoryId",
-  otherKey: "assetId",
+  foreignKey: "category_id",
+  otherKey: "asset_id",
   as: "assets",
   onDelete: "CASCADE",
 });

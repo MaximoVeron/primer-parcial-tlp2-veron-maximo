@@ -1,5 +1,6 @@
-import { hashPassword } from "../helpers/bcrypt.helper.js";
-import { UserModel } from "../models/sequelize/user.model.js";
+import { comparePassword, hashPassword } from "../helpers/bcrypt.helper.js";
+import { generateToken } from "../helpers/jwt.helper.js";
+import UserModel from "../models/mongoose/user.model.js";
 
 export const registerUser = async (req, res) => {
   const validateData = req.vData;
