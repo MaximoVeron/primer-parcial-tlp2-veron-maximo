@@ -25,14 +25,14 @@ const UserSchema = new Schema(
       last_name: { type: String, required: true, minlength: 2, maxlength: 50 },
       phone: { type: String, default: null, required: false },
     },
-    // ! FALTA COMPLETAR ACA
   },
-  { timestamps: true }
+  { timestamps: true, toJSON: { virtuals: true }, toObject: { virtuals: true } }
 );
 
-// ! FALTA COMPLETAR ACA
-// employee_number: String, unique, required.
-// ○  first_name y last_name: String, required, minLength: 2, maxLength: 50
-// ○  phone: String, opcional.
+UserSchema.virtual("assets", {
+  ref: "Asset",
+  localField: "_id",
+  foreignField: "responsible",
+});
 
 export const UserModel = model("User", UserSchema);

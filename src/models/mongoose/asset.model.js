@@ -4,7 +4,7 @@ import { Schema, model } from "mongoose";
 
 const AssetSchema = new Schema(
   {
-    user: { type: Schema.Types.ObjectId, ref: "User", required: true },
+    responsible: { type: Schema.Types.ObjectId, ref: "User", required: true },
     inventoryNumber: { type: String, required: true, unique: true },
     description: {
       type: String,
