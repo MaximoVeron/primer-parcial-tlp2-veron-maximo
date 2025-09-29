@@ -1,37 +1,89 @@
+import { AssetModel } from "../models/mongoose/asset.model.js";
+
 export const createAsset = async (req, res) => {
   try {
-    // TODO: crear asset (usuario autenticado)
-    return res.status(201).json({ msg: "Asset creado correctamente" });
+    const newAsset = new AssetModel(req.vData);
+    await newAsset.save();
+    return res.status(201).json({
+      ok: true,
+      msg: "Asset creado",
+      data: newAsset,
+    });
   } catch (error) {
     console.log(error);
-    return res.status(500).json({ msg: "Error interno del servidor" });
+    return res.status(500).json({
+      ok: false,
+      msg: "Error interno del servidor",
+    });
   }
 };
 
 export const getAllAssets = async (_req, res) => {
   try {
-    // TODO: listar assets con el responsible y sus categories (populate) (solo admin)
-    return res.status(200).json({ data: assets });
+    const assets = await AssetModel.find()
+      .populate("responsible", "username email profile")
+      .populate("category", "name description");
+
+    return res.status(200).json({
+      ok: true,
+      msg: "Lista de assets",
+      data: assets,
+    });
   } catch (error) {
     console.log(error);
-    return res.status(500).json({ msg: "Error interno del servidor" });
+    return res.status(500).json({
+      ok: false,
+      msg: "Error interno del servidor",
+    });
   }
 };
 
 export const getMyAssets = async (req, res) => {
   try {
-    // TODO: assets con sus categories (populate) del usuario logueado (solo si el usuario logueado es responsible de assets)
-    return res.status(200).json({ data: myAssets });
+    const myAssets = await AssetModel.find({
+      responsible: req.user.id,
+    }).populate("category", "name");
+
+    return res.status(200).json({
+      ok: true,
+      data: myAssets,
+    });
   } catch (error) {
-    return res.status(500).json({ msg: "Error interno del servidor" });
+    console.log(error);
+    return res.status(500).json({
+      ok: false,
+      msg: "Error interno del servidor",
+    });
   }
 };
 
 export const deleteAsset = async (req, res) => {
   try {
-    // TODO: eliminar un asset (solo si el usuario logueado es el responsible del asset)
-    return res.status(204).json({ msg: "Asset eliminado correctamente" });
+    const asset = await AssetModel.findById(req.params.id);
+    if (!asset) {
+      return res.status(404).json({
+        ok: false,
+        msg: "Asset no encontrado",
+      });
+    }
+
+    if (asset.responsible.toString() !== req.user.id) {
+      return res.status(403).json({
+        ok: false,
+        msg: "No autorizado",
+      });
+    }
+
+    await AssetModel.findByIdAndDelete(req.params.id);
+    return res.status(200).json({
+      ok: true,
+      msg: "Asset eliminado",
+    });
   } catch (error) {
-    return res.status(500).json({ msg: "Error interno del servidor" });
+    console.log(error);
+    return res.status(500).json({
+      ok: false,
+      msg: "Error interno del servidor",
+    });
   }
 };

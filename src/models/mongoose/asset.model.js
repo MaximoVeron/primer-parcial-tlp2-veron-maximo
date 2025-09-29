@@ -4,6 +4,7 @@ import { Schema, model } from "mongoose";
 
 const AssetSchema = new Schema(
   {
+    responsible: { type: Schema.Types.ObjectId, ref: "User", required: true },
     inventoryNumber: { type: String, required: true, unique: true },
     description: {
       type: String,
@@ -18,6 +19,9 @@ const AssetSchema = new Schema(
       enum: ["good", "regular", "bad", "out_of_service"],
       default: "good",
     },
+    category: [
+      { type: Schema.Types.ObjectId, ref: "Category", required: true },
+    ],
     acquisitionDate: { type: Date, required: true },
     acquisitionValue: { type: Number, required: true, min: 0 },
     // ! FALTA COMPLETAR ACA

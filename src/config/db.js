@@ -8,5 +8,6 @@ export const connectDB = async () => {
     // await mongoose.connection.dropDatabase();
   } catch (error) {
     console.log("Error al conectarse a la base de datos:", error);
+    throw error;
   }
 };

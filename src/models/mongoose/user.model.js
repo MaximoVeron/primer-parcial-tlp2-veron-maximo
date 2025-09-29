@@ -19,11 +19,20 @@ const UserSchema = new Schema(
       default: "secretary",
     },
     deletedAt: { type: Date, default: null },
-    // ! FALTA COMPLETAR ACA
+    profile: {
+      employee_number: { type: String, unique: true, required: true },
+      first_name: { type: String, required: true, minlength: 2, maxlength: 50 },
+      last_name: { type: String, required: true, minlength: 2, maxlength: 50 },
+      phone: { type: String, default: null, required: false },
+    },
   },
-  { timestamps: true }
+  { timestamps: true, toJSON: { virtuals: true }, toObject: { virtuals: true } }
 );
 
-// ! FALTA COMPLETAR ACA
+UserSchema.virtual("assets", {
+  ref: "Asset",
+  localField: "_id",
+  foreignField: "responsible",
+});
 
 export const UserModel = model("User", UserSchema);
