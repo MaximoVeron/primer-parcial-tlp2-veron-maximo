@@ -1,4 +1,5 @@
 import { AssetModel } from "../models/mongoose/asset.model";
+import { CategoryModel } from "../models/mongoose/category.model";
 
 export const createAsset = async (req, res) => {
   try {
@@ -54,7 +55,7 @@ export const getMyAssets = async (req, res) => {
 export const deleteAsset = async (req, res) => {
   try {
     // TODO: eliminar un asset (solo si el usuario logueado es el responsible del asset)
-
+    await CategoryModel.deleteMany({ assets: req.params.id });
     await AssetModel.findByIdAndDelete(req.params.id);
     return res.status(204).json({
       ok: true,
