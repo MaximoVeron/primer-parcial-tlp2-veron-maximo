@@ -19,13 +19,7 @@ const CategorySchema = new Schema(
 CategorySchema.virtual("assets", {
   ref: "Asset",
   localField: "_id",
-  foreignField: "tags",
-});
-
-TagSchema.virtual("articles", {
-  ref: "Article",
-  localField: "_id",
-  foreignField: "tags",
+  foreignField: "category",
 });
 
 export const CategoryModel = model("Category", CategorySchema);
